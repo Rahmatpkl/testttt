@@ -1,0 +1,20 @@
+
+name: Build Armbian B860H
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build Armbian Debian 13
+        uses: armbian/build@main
+        with:
+          armbian_token: ${{ secrets.GITHUB_TOKEN }}
+          armbian_board: "aml-s9xx-box"
+          armbian_release: "trixie"
+          armbian_target: "build"
+          armbian_ui: "minimal"
+          armbian_kernel_branch: "current"
+          armbian_runner_clean: "yes"
